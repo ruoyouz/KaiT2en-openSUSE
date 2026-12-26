@@ -1,0 +1,25 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -euo pipefail
+[[ $# == 1 ]] || { echo "Usage: t2-live-firmware /path/to/t2-firmware" >&2; exit 2; }
+[[ $(cat /sys/class/dmi/id/product_name) == MacBookPro16,3 && $(uname -r) == *-t2 ]] ||
+    { echo 'Requires MacBookPro16,3 running kernel-t2.' >&2; exit 1; }
+cd -- "$1"
+sha256sum --strict -c SHA256SUMS
+# Trigger firmware requests, import the private files in the live overlay,
+# then reprobe. A reboot would discard the imported files.
+for radio in wifi bt; do
+    if [[ $radio == wifi ]]; then driver=brcmfmac; else driver=hci_bcm4377; fi
+    sudo modprobe "$driver"
+    sudo udevadm settle
+    sudo "t2-install-$radio-firmware" --source "$PWD"
+    # The vendor helper depends on brcmfmac. modprobe -r also removes
+    # unused dependencies, and accepts a module already unloaded.
+    if [[ $radio == wifi && -d /sys/module/brcmfmac_wcc ]]; then
+        sudo modprobe -r brcmfmac_wcc
+    fi
+    sudo modprobe -r "$driver"
+    sudo modprobe "$driver"
+done
+sudo systemctl restart bluetooth.service
+echo 'Run t2-live-check to inspect the radios. Firmware is temporary.'

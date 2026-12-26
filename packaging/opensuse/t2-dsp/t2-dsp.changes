@@ -1,0 +1,5 @@
+-------------------------------------------------------------------
+Sat Dec 26 01:38:00 UTC 2026 - zruoyou@users.opensuse.org
+
+- Port host DSP packaging to Tumbleweed and exercise MacBookPro16,3
+  DMI selection during the RPM build.

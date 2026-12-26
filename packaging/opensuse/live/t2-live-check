@@ -1,0 +1,18 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Read-only diagnostic snapshot. Individual devices can legitimately be absent.
+echo '== System and drivers =='
+uname -r
+cat /sys/class/dmi/id/product_name
+lsmod | grep -E 'apple_t2|t2hid|t2smc|t2sbs|t2touchbar|t2_precision|brcmfmac|hci_bcm4377|i915'
+lspci -nnk | grep -Ei -A3 'Apple|Broadcom|VGA|Display'
+lsusb
+echo '== Input and graphics =='
+grep '^N: Name=' /proc/bus/input/devices
+glxinfo -B
+echo '== Power, network and audio =='
+upower -e
+nmcli -f DEVICE,TYPE,STATE device
+bluetoothctl list
+systemctl --no-pager status t2-live-audio.service
+wpctl status

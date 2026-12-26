@@ -1,0 +1,5 @@
+-------------------------------------------------------------------
+Sat Dec 26 01:35:00 UTC 2026 - zruoyou@users.opensuse.org
+
+- Add kernel-t2 dracut configuration, Broadcom firmware import
+  tools and AppleT2 ALSA UCM profiles for Intel Macs.

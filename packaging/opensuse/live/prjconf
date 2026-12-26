@@ -1,0 +1,6 @@
+Type: kiwi
+Repotype: none
+Patterntype: none
+Prefer: kernel-t2 -kernel-default
+Prefer: dracut-kiwi-live
+Support: checkmedia

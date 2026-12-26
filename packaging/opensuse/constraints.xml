@@ -1,0 +1,13 @@
+<constraints>
+  <hardware>
+    <disk><size unit="G">8</size></disk>
+  </hardware>
+  <overwrite>
+    <conditions><package>kernel-source-t2:kernel-t2</package></conditions>
+    <hardware>
+      <disk><size unit="G">45</size></disk>
+      <memory><size unit="G">4</size></memory>
+      <jobs>8</jobs>
+    </hardware>
+  </overwrite>
+</constraints>

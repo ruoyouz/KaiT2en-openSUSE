@@ -1,0 +1,10 @@
+<project name="home:zruoyou:T2:Live">
+  <title>Intel T2 Mac KDE Live USB</title>
+  <description>Experimental x86_64 hardware test image based on openSUSE Tumbleweed, with the community T2 kernel. Apple Wi-Fi and Bluetooth firmware must be supplied locally.</description>
+  <person userid="zruoyou" role="maintainer"/>
+  <repository name="images" rebuild="local">
+    <path project="home:zruoyou:T2" repository="openSUSE_Tumbleweed"/>
+    <path project="openSUSE:Factory" repository="snapshot"/>
+    <arch>x86_64</arch>
+  </repository>
+</project>

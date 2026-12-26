@@ -1,0 +1,13 @@
+[Unit]
+Description=Select the T2 audio profile on the running Mac
+Before=display-manager.service systemd-user-sessions.service
+ConditionPathExists=/sys/class/dmi/id/product_name
+
+[Service]
+Type=oneshot
+ExecCondition=/usr/bin/grep -Fxq MacBookPro16,3 /sys/class/dmi/id/product_name
+ExecStart=/usr/libexec/t2-dsp/package-actions configure
+ExecStart=/usr/bin/cmp /etc/pipewire/pipewire.conf.d/51-t2-dsp.conf /usr/share/t2-dsp/pipewire/16_3.conf
+
+[Install]
+WantedBy=multi-user.target

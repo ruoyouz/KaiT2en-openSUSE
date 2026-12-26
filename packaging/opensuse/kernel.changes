@@ -1,0 +1,11 @@
+-------------------------------------------------------------------
+Sat Dec 26 02:09:00 UTC 2026 - zruoyou@users.opensuse.org
+
+- Wire the bridge, USB, audio and encoder Kconfigs into the driver
+  menu so AVE and Sidecar select V4L2_MEM2MEM_DEV at link time.
+
+-------------------------------------------------------------------
+Sat Dec 26 01:30:00 UTC 2026 - zruoyou@users.opensuse.org
+
+- Build a separate T2 Mac kernel flavor from Factory 7.3.10 with
+  the runtime patch series and bundled drivers based on KAIT2EN.

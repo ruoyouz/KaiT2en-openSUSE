@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<!-- OBS-ExclusiveArch: x86_64 -->
+<!-- Based on openSUSE:Factory/livecd-openSUSE r278. See COPYING. -->
+<image schemaversion="7.4" name="T2-KDE-Live" displayname="T2 Mac KDE Live">
+  <description type="system">
+    <author>T2 Mac Live project</author>
+    <contact>https://build.opensuse.org/project/show/home:zruoyou:T2:Live</contact>
+    <specification>Temporary KDE desktop for testing Intel T2 Macs on openSUSE Tumbleweed</specification>
+  </description>
+  <preferences>
+    <type image="iso" primary="true" firmware="uefi" flags="overlay"
+          filesystem="squashfs" squashfscompression="zstd" hybridpersistent="false"
+          volid="T2_KDE_LIVE" mediacheck="true" editbootconfig="live-menu.sh"
+          kernelcmdline="quiet systemd.show_status=yes">
+      <bootloader name="grub2" console="gfxterm console"/>
+    </type>
+    <version>1.1.0</version>
+    <packagemanager>zypper</packagemanager>
+    <!-- OBS assembles an internal repository from the resolved build inputs. -->
+    <rpm-check-signatures>false</rpm-check-signatures>
+    <locale>en_US</locale>
+    <rpm-excludedocs>true</rpm-excludedocs>
+  </preferences>
+  <packages type="image" patternType="plusRecommended">
+    <package name="kernel-t2"/>
+    <!-- OBS-IgnorePackage: kernel-default -->
+    <ignore name="kernel-default"/>
+    <!-- OBS-IgnorePackage: kernel-default-base -->
+    <ignore name="kernel-default-base"/>
+    <package name="t2-support"/>
+    <package name="t2-alsa-ucm"/>
+    <package name="t2-dsp"/>
+    <package name="lv2-bankstown"/>
+    <package name="kernel-firmware-i915"/>
+    <package name="ucode-intel"/>
+    <package name="patterns-base-bootloader"/>
+    <package name="dracut-kiwi-live"/>
+    <package name="checkmedia"/>
+    <package name="grub2-x86_64-efi"/>
+    <package name="tar"/>
+    <package name="zstd"/>
+    <package name="patterns-base-enhanced_base"/>
+    <package name="patterns-kde-kde_plasma"/>
+    <package name="sddm"/>
+    <package name="konsole"/>
+    <package name="dolphin"/>
+    <package name="NetworkManager"/>
+    <package name="NetworkManager-wifi"/>
+    <package name="plasma6-nm"/>
+    <package name="plasma6-pa"/>
+    <package name="firewalld"/>
+    <package name="sudo"/>
+    <package name="exfatprogs"/>
+    <package name="dosfstools"/>
+    <package name="bluez"/>
+    <package name="alsa-utils"/>
+    <package name="pciutils"/>
+    <package name="procps"/>
+    <package name="usbutils"/>
+    <package name="iw"/>
+    <package name="rfkill"/>
+    <package name="upower"/>
+    <package name="libinput-tools"/>
+    <package name="Mesa-demo-x"/>
+    <package name="nano"/>
+    <!-- OBS-IgnorePackage: live-net-installer -->
+    <ignore name="live-net-installer"/>
+    <!-- OBS-IgnorePackage: libreoffice -->
+    <ignore name="libreoffice"/>
+    <!-- OBS-IgnorePackage: patterns-kde-kde_games -->
+    <ignore name="patterns-kde-kde_games"/>
+    <!-- OBS-IgnorePackage: patterns-kde-kde_pim -->
+    <ignore name="patterns-kde-kde_pim"/>
+    <archive name="t2-live.tar.bz2"/>
+  </packages>
+  <packages type="bootstrap">
+    <package name="filesystem"/>
+    <package name="branding-openSUSE"/>
+    <package name="openSUSE-release"/>
+    <package name="openSUSE-release-livecd-kde"/>
+  </packages>
+  <repository type="rpm-md">
+    <source path="obsrepositories:/"/>
+  </repository>
+</image>

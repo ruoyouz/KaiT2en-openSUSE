@@ -1,27 +1,19 @@
-<p align="center">
-  <img src="website/static/img/og-image.png" alt="KAIT2EN: Built for T2 Macs." width="720">
-</p>
+# Intel T2 Mac support for openSUSE Tumbleweed
 
-# KAIT2EN Fedora
+This independent port is based on [KAIT2EN](https://github.com/kaiT2en/KaiT2en-Fedora).
+Currently only tested on the 2020 Intel MBP (2 thunderbolt ports).
+Supports for component I don't have (e.g., AMD graphics) are disabled to speed up building on OBS.
 
-KAIT2EN brings cutting edge T2 Mac support to stock Fedora using DKMS modules.
-You will receive kernel updates directly from Fedora and the latest T2 modules from us.
+- [Try the KDE Live USB without installing](packaging/opensuse/live/README.md)
+- [Installation, firmware transfer and build instructions](packaging/opensuse/README.md)
+- [Open Build Service project and build status](https://build.opensuse.org/project/show/home:zruoyou:T2)
 
-[Docs](https://kait2en.org/documentation.html) |
-[Blog](https://kait2en.org/blog.html) |
-[Community](#community) |
-[Contributing](#contributing)
-
-## Install
-
-Follow the [installation guide](https://kait2en.org/documentation.html#overview).
-
-## Community
+## Upstream community
 
 Join the KAIT2EN community on [Discord](https://discord.gg/AGfjRk4ydj) or on
 [Matrix](https://matrix.to/#/%23kait2en:matrix.org).
 
-## Contributing
+## Contributing upstream
 
 Contributions are welcome, especially when they move KAIT2EN fixes closer to
 clean upstream Linux support.
